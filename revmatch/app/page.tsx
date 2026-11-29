@@ -85,6 +85,9 @@ export default function Home() {
       setStage("analyzing-tone");
       const toneForm = new FormData();
       toneForm.append("audio", file);
+      if (transcribeData.text) {
+        toneForm.append("transcript", transcribeData.text);
+      }
       const toneRes = await fetch("/api/tone", { method: "POST", body: toneForm });
       const toneData = await toneRes.json();
       if (!toneRes.ok) throw new Error(toneData.error);
